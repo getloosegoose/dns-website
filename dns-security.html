@@ -9,7 +9,7 @@
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <!-- The same header and navigation appear on all six pages. -->
+    <!-- The same header and navigation appear on all seven pages. -->
     <header>
         <div class="brand"><a href="index.html">Understanding <span>DNS</span></a><span class="course">IT 3203 · FALL 2026</span></div>
         <nav aria-label="Main navigation"><ul>
@@ -19,6 +19,7 @@
         <li><a href="key-concepts.html">Key Concepts</a></li>
         <li><a href="references.html">Resources</a></li>
         <li><a href="about.html">About Me</a></li>
+        <li><a href="quiz.html">DNS Quiz</a></li>
         </ul></nav>
     </header>
     <main id="main-content">
@@ -35,7 +36,7 @@
         <tr><th scope="row">DNSSEC</th><td>Checks the authenticity and integrity of signed DNS data.</td><td>Does not hide the question.</td></tr>
         <tr><th scope="row">DNS over HTTPS (DoH)</th><td>Carries DNS messages over HTTPS.</td><td>The chosen resolver can still see the query.</td></tr>
         <tr><th scope="row">DNS over TLS (DoT)</th><td>Uses TLS to protect DNS transport, normally on port 853.</td><td>Protects that connection, not every later DNS hop.</td></tr>
-        </tbody></table></div><p>DoH and DoT can reduce eavesdropping and tampering between a client and its resolver. They do not automatically provide DNSSEC validation or make browsing anonymous. A resolver's logging policies still matter.</p><p class="sources">Read more: <a href="references.html#rfc7858">RFC 7858</a> · <a href="references.html#rfc8484">RFC 8484</a></p></section>
+        </tbody></table></div><p>DoH and DoT can reduce eavesdropping and tampering between a client and its resolver. They do not automatically provide DNSSEC validation or make browsing anonymous. A resolver's logging policies still matter. For example, an encrypted connection can hide a query from someone watching the local network, while the resolver still needs to read that query to answer it.</p><p class="sources">Read more: <a href="references.html#rfc7858">RFC 7858</a> · <a href="references.html#rfc8484">RFC 8484</a></p></section>
         <section><h2>Practical habits</h2><ul>
         <li>Keep routers, operating systems, and DNS software updated.</li>
         <li>Protect domain-management accounts with strong passwords and multifactor authentication.</li>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test your DNS knowledge with ten questions and a ten-minute timer.">
+    <title>DNS Quiz | Understanding DNS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="quiz.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <!-- The same header and navigation appear on all seven pages. -->
+    <header>
+        <div class="brand"><a href="index.html">Understanding <span>DNS</span></a><span class="course">IT 3203 · FALL 2026</span></div>
+        <nav aria-label="Main navigation"><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dns-basics.html">DNS Basics</a></li>
+        <li><a href="dns-security.html">Security &amp; Privacy</a></li>
+        <li><a href="key-concepts.html">Key Concepts</a></li>
+        <li><a href="references.html">Resources</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="quiz.html" aria-current="page">DNS Quiz</a></li>
+        </ul></nav>
+    </header>
+    <main id="main-content">
+        <div class="page-heading"><p class="eyebrow">A beginner's guide to the Domain Name System</p>
+        <h1>DNS Quiz</h1><p class="lead">Check what you know, then use your results to review.</p></div>
+        <section aria-labelledby="instructions-heading">
+            <h2 id="instructions-heading">Before you begin</h2>
+            <p>Answer all ten questions. Each question is worth one point. A score of 7 out of 10 (70%) is a pass. Unanswered questions receive zero points.</p>
+            <p>The ten-minute timer starts when this page opens. The quiz is graded automatically when time runs out. For the checkbox question, choose every correct answer and no incorrect answers. Text answers ignore capitalization and spaces at the beginning or end.</p>
+            <p>Study first: <a href="dns-basics.html">DNS Basics</a>, <a href="key-concepts.html">Key Concepts</a>, and <a href="dns-security.html">Security &amp; Privacy</a>. Returning to this page starts a new attempt.</p>
+        </section>
+        <noscript><p class="note">Please enable JavaScript to use the quiz timer, grading, and Retake Quiz button.</p></noscript>
+        <p class="quiz-timer">Time remaining: <span id="timer" role="timer" aria-label="Time remaining">10:00</span></p>
+        <section id="results" tabindex="-1" aria-labelledby="results-heading" hidden>
+            <h2 id="results-heading">Your results</h2>
+            <p id="result-status"></p>
+            <p id="result-score"></p>
+            <p id="result-time"></p>
+            <p id="result-message"></p>
+            <p>Review the feedback below. Choose Retake Quiz to clear your answers and begin again.</p>
+        </section>
+        <form id="quiz-form">
+            <!-- Fieldsets group each question with its answer controls. -->
+            <fieldset class="quiz-question" id="question1">
+                <legend>1. What does DNS stand for?</legend>
+                <label for="q1">Your answer</label>
+                <input type="text" id="q1" name="q1" autocomplete="off" aria-describedby="feedback1">
+                <p id="feedback1" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question2">
+                <legend>2. What does TTL stand for?</legend>
+                <label for="q2">Your answer</label>
+                <input type="text" id="q2" name="q2" autocomplete="off" aria-describedby="feedback2">
+                <p id="feedback2" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question3">
+                <legend>3. What does DNS help your device do when you open a website?</legend>
+                <label class="quiz-choice"><input type="radio" id="q3-address" name="q3" value="address" aria-describedby="feedback3"> Find an IP address for a website name.</label>
+                <label class="quiz-choice"><input type="radio" id="q3-download" name="q3" value="download" aria-describedby="feedback3"> Download all of the webpage content.</label>
+                <label class="quiz-choice"><input type="radio" id="q3-password" name="q3" value="password" aria-describedby="feedback3"> Create a password for the website.</label>
+                <p id="feedback3" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question4">
+                <legend>4. Which service finds DNS answers on behalf of your device?</legend>
+                <label class="quiz-choice"><input type="radio" id="q4-browser" name="q4" value="browser" aria-describedby="feedback4"> A web server</label>
+                <label class="quiz-choice"><input type="radio" id="q4-resolver" name="q4" value="resolver" aria-describedby="feedback4"> A recursive resolver</label>
+                <label class="quiz-choice"><input type="radio" id="q4-mail" name="q4" value="mail" aria-describedby="feedback4"> A mail server</label>
+                <p id="feedback4" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question5">
+                <legend>5. Which record types map names to IP addresses? Select all that apply.</legend>
+                <label class="quiz-choice"><input type="checkbox" id="q5-a" name="q5" value="a" aria-describedby="feedback5"> A</label>
+                <label class="quiz-choice"><input type="checkbox" id="q5-aaaa" name="q5" value="aaaa" aria-describedby="feedback5"> AAAA</label>
+                <label class="quiz-choice"><input type="checkbox" id="q5-mx" name="q5" value="mx" aria-describedby="feedback5"> MX</label>
+                <label class="quiz-choice"><input type="checkbox" id="q5-cname" name="q5" value="cname" aria-describedby="feedback5"> CNAME</label>
+                <p id="feedback5" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question6">
+                <legend>6. With an empty cache, which order does the resolver follow in our simplified lookup?</legend>
+                <label for="q6">Choose the server order</label>
+                <select id="q6" name="q6" aria-describedby="feedback6">
+                    <option value="">Choose an answer</option>
+                    <option value="root-tld-authoritative">Root → TLD → authoritative</option>
+                    <option value="authoritative-root-tld">Authoritative → root → TLD</option>
+                    <option value="tld-authoritative-root">TLD → authoritative → root</option>
+                </select>
+                <p id="feedback6" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question7">
+                <legend>7. A record has a TTL of 300 seconds. How long may it normally be reused from cache?</legend>
+                <label class="quiz-choice"><input type="radio" id="q7-five" name="q7" value="five" aria-describedby="feedback7"> Up to five minutes.</label>
+                <label class="quiz-choice"><input type="radio" id="q7-forever" name="q7" value="forever" aria-describedby="feedback7"> Forever, unless the browser closes.</label>
+                <label class="quiz-choice"><input type="radio" id="q7-hours" name="q7" value="hours" aria-describedby="feedback7"> Up to five hours.</label>
+                <p id="feedback7" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question8">
+                <legend>8. A resolver stores a false DNS answer and gives it to other users. What is this called?</legend>
+                <label class="quiz-choice"><input type="radio" id="q8-encryption" name="q8" value="encryption" aria-describedby="feedback8"> Transport encryption</label>
+                <label class="quiz-choice"><input type="radio" id="q8-delegation" name="q8" value="delegation" aria-describedby="feedback8"> Delegation</label>
+                <label class="quiz-choice"><input type="radio" id="q8-poisoning" name="q8" value="poisoning" aria-describedby="feedback8"> Cache poisoning</label>
+                <p id="feedback8" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question9">
+                <legend>9. What does DNSSEC help a validating resolver check?</legend>
+                <label class="quiz-choice"><input type="radio" id="q9-private" name="q9" value="private" aria-describedby="feedback9"> That every DNS question is hidden.</label>
+                <label class="quiz-choice"><input type="radio" id="q9-signed" name="q9" value="signed" aria-describedby="feedback9"> The authenticity and integrity of signed DNS data.</label>
+                <label class="quiz-choice"><input type="radio" id="q9-safe" name="q9" value="safe" aria-describedby="feedback9"> That every website is safe to visit.</label>
+                <p id="feedback9" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <fieldset class="quiz-question" id="question10">
+                <legend>10. What do DoH and DoT protect between your device and its resolver?</legend>
+                <label class="quiz-choice"><input type="radio" id="q10-transport" name="q10" value="transport" aria-describedby="feedback10"> The connection carrying DNS messages, using encryption.</label>
+                <label class="quiz-choice"><input type="radio" id="q10-anonymous" name="q10" value="anonymous" aria-describedby="feedback10"> Your identity by making all browsing anonymous.</label>
+                <label class="quiz-choice"><input type="radio" id="q10-records" name="q10" value="records" aria-describedby="feedback10"> All DNS records by automatically signing them.</label>
+                <p id="feedback10" class="quiz-feedback" hidden></p>
+            </fieldset>
+            <div class="quiz-actions">
+                <button class="button" id="submit-quiz" type="submit">Submit Quiz</button>
+                <button class="button" id="retake-quiz" type="button">Retake Quiz</button>
+            </div>
+        </form>
+    </main>
+    <!-- Course credit. -->
+    <footer><p>Ben Rios Lopez · Kennesaw State University · Fall 2026</p>
+    <p>An <a href="https://ksuweb.github.io/IT3203/">IT 3203 class project</a>.</p></footer>
+</body>
+</html>

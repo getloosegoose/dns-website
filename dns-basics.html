@@ -9,7 +9,7 @@
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <!-- The same header and navigation appear on all six pages. -->
+    <!-- The same header and navigation appear on all seven pages. -->
     <header>
         <div class="brand"><a href="index.html">Understanding <span>DNS</span></a><span class="course">IT 3203 · FALL 2026</span></div>
         <nav aria-label="Main navigation"><ul>
@@ -19,13 +19,14 @@
         <li><a href="key-concepts.html">Key Concepts</a></li>
         <li><a href="references.html">Resources</a></li>
         <li><a href="about.html">About Me</a></li>
+        <li><a href="quiz.html">DNS Quiz</a></li>
         </ul></nav>
     </header>
     <main id="main-content">
         <div class="page-heading"><p class="eyebrow">A beginner's guide to the Domain Name System</p>
         <h1>DNS Basics</h1><p class="lead">Learn what happens during a DNS lookup and what the main records do.</p></div>
 
-        <section><h2>What happens when you enter a name?</h2><p>Your device sends its DNS question to a recursive resolver. This service looks for the answer for you. It first checks whether it has a saved answer it can still use. If it does not, it can ask other name servers.</p>
+        <section><h2>What happens when you enter a name?</h2><p>Your device sends its DNS question to a recursive resolver. This service looks for the answer for you. It first checks whether it has a saved answer it can still use. If it does not, it can ask other name servers. The steps below show a simplified lookup with an empty cache. A usable cached answer can let the resolver skip some of these steps.</p>
         <ol class="steps">
             <li><strong>Ask the resolver.</strong> The client requests a record, such as the A record for <code>www.example.com</code>.</li>
             <li><strong>Start at the root.</strong> A root server refers the resolver to servers for the relevant top-level domain, such as <code>.com</code>.</li>

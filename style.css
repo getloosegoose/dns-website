@@ -33,6 +33,7 @@ figcaption { color: #52637a; font-size: 13px; margin-top: 12px; }
 .diagram { margin: 24px 0; }
 .button { display: inline-block; background: #14539a; color: white; padding: 12px 18px; border-radius: 4px; text-decoration: none; }
 .button:hover { background: #102c4e; color: white; }
+.button:focus-visible { outline: 3px solid #d88616; outline-offset: 4px; }
 .cards { display: flex; flex-wrap: wrap; gap: 16px; }
 .card { flex: 1 1 230px; padding: 20px; background: #f4f7fa; border: 1px solid #dce4ee; border-radius: 5px; }
 .card h3 { margin: 8px 0; }
@@ -62,6 +63,25 @@ footer { background: #102c4e; color: #dae5f2; padding: 30px 24px; text-align: ce
 footer p { margin: 5px 0; }
 footer a { color: #b6eceb; }
 footer a:hover { color: white; }
+/* Quiz controls use the same simple colors and spacing as the topic pages. */
+.quiz-timer { position: sticky; top: 0; z-index: 1; background: #102c4e; color: white; padding: 12px 20px; border-radius: 4px; font-weight: bold; }
+.quiz-question { min-width: 0; margin: 0 0 24px; padding: 20px 24px; border: 1px solid #dae2ec; border-radius: 8px; background: white; }
+.quiz-question legend { max-width: 100%; padding: 0 8px; color: #102c4e; font-weight: bold; font-size: 18px; }
+.quiz-question label { display: block; }
+.quiz-question input[type="text"], .quiz-question select { display: block; width: 100%; max-width: 480px; margin-top: 8px; padding: 10px; border: 1px solid #718399; border-radius: 4px; font: inherit; background: white; color: #23344b; }
+.quiz-choice { margin: 8px 0; padding: 8px; border-radius: 4px; }
+.quiz-choice:hover { background: #f1f5f9; }
+.quiz-choice input { margin-right: 8px; accent-color: #14539a; }
+.quiz-question input:focus-visible, .quiz-question select:focus-visible { outline: 3px solid #d88616; outline-offset: 3px; }
+.quiz-question input:disabled, .quiz-question select:disabled { opacity: 1; color: #23344b; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+button.button { border: 0; font: inherit; cursor: pointer; }
+button.button:disabled { background: #52637a; cursor: default; }
+.quiz-feedback { margin: 16px 0 0; padding: 12px; border-left: 4px solid; }
+.correct { color: #176236; background: #edf8ef; font-weight: bold; }
+.incorrect { color: #9b2424; background: #fff0f0; font-weight: bold; }
+#result-status { display: inline-block; padding: 6px 16px; border-radius: 4px; font-size: 22px; }
+#results:focus { outline: 3px solid #14539a; outline-offset: 3px; }
 .skip-link { position: absolute; left: 12px; top: -100px; padding: 10px; background: white; z-index: 2; }
 .skip-link:focus { top: 8px; }
 /* A small screen adjustment keeps the basic layout readable. */
