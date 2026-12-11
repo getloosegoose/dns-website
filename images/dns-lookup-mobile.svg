@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="324" viewBox="0 0 320 324">
+    <title>A DNS lookup with an empty cache</title>
+    <desc>The device asks the resolver. The resolver contacts the root, TLD, and authoritative servers in order, then sends the answer back to the device.</desc>
+    <rect width="320" height="324" rx="8" fill="#edf4fa"/>
+    <g font-family="Arial, sans-serif" fill="#102c4e">
+        <rect x="12" y="16" width="106" height="48" rx="6" fill="white" stroke="#b4cbdc"/>
+        <text x="65" y="46" text-anchor="middle" font-size="17">Your device</text>
+        <rect x="192" y="16" width="116" height="48" rx="6" fill="#102c4e"/>
+        <text x="250" y="46" text-anchor="middle" font-size="17" fill="white">Resolver</text>
+        <g fill="none" stroke="#28737b" stroke-width="2.5">
+            <path d="M124 31 H184 M177 25 L184 31 L177 37"/>
+            <path d="M184 52 H124 M131 46 L124 52 L131 58"/>
+        </g>
+        <text x="16" y="95" font-size="16" font-weight="bold">The resolver asks three servers</text>
+        <rect x="12" y="108" width="296" height="56" rx="6" fill="white"/>
+        <text x="24" y="131" font-size="17" font-weight="bold">1. Root server</text>
+        <text x="24" y="152" font-size="15">Where are the .com servers?</text>
+        <rect x="12" y="172" width="296" height="56" rx="6" fill="white"/>
+        <text x="24" y="195" font-size="17" font-weight="bold">2. TLD server</text>
+        <text x="24" y="216" font-size="15">Which servers handle example.com?</text>
+        <rect x="12" y="236" width="296" height="56" rx="6" fill="white"/>
+        <text x="24" y="259" font-size="17" font-weight="bold">3. Authoritative server</text>
+        <text x="24" y="280" font-size="15">What is the requested address?</text>
+        <text x="16" y="313" font-size="15">The resolver sends the answer to your device.</text>
+    </g>
+</svg>

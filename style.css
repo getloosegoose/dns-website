@@ -84,13 +84,48 @@ button.button:disabled { background: #52637a; cursor: default; }
 #results:focus { outline: 3px solid #14539a; outline-offset: 3px; }
 .skip-link { position: absolute; left: 12px; top: -100px; padding: 10px; background: white; z-index: 2; }
 .skip-link:focus { top: 8px; }
-/* A small screen adjustment keeps the basic layout readable. */
-@media (max-width: 700px) {
-    #main-content { padding: 28px 16px; }
-    h1 { font-size: 32px; }
-    section { padding: 20px; }
+/* Leave room above focused controls for the sticky quiz timer. */
+#results, .quiz-question input, .quiz-question select { scroll-margin-top: 4rem; }
+.table-wrap:focus-visible { outline: 3px solid #14539a; outline-offset: 2px; }
+.table-hint { display: none; }
+
+/* Tablet: give the introduction and diagram their own rows. */
+@media (max-width: 900px) {
+    #main-content { padding: 32px 24px 44px; }
     .hero { flex-direction: column; align-items: stretch; }
-    .hero h2 { font-size: 27px; }
-    .concept { gap: 12px; }
-    th, td { padding: 9px; }
+    .hero figure { width: 100%; max-width: 640px; margin: 0 auto; }
+    .cards { gap: 12px; }
+    .card { flex-basis: 44%; }
+    h1 { font-size: 36px; }
+    th, td { padding: 10px; }
+}
+
+/* Phone: use one reading column and two short columns of menu links. */
+@media (max-width: 600px) {
+    .brand { padding: 14px 16px; gap: 4px 16px; }
+    .course { letter-spacing: 1px; }
+    nav ul { display: grid; grid-template-columns: 1fr 1fr; padding: 0 8px 4px; }
+    nav a { min-height: 44px; padding: 9px 8px; }
+    #main-content { padding: 24px 12px 36px; }
+    .page-heading { margin-bottom: 20px; }
+    h1 { font-size: 30px; }
+    h2, .hero h2 { font-size: 24px; }
+    .lead { font-size: 17px; }
+    section, .note { padding: 16px; margin-bottom: 20px; }
+    .cards { flex-direction: column; }
+    .card { flex: auto; padding: 16px; }
+    .concept { flex-direction: column; gap: 4px; }
+    .reference-list, .steps { padding-left: 24px; }
+
+    /* Only the table scrolls sideways. Its headings stay with the cells. */
+    table { min-width: 32rem; }
+    .table-hint { display: block; font-size: 14px; color: #52637a; }
+    .diagram figcaption { font-size: 14px; }
+
+    /* Tapping the whole answer label selects its radio button or checkbox. */
+    .quiz-question { padding: 12px; margin-bottom: 20px; }
+    .quiz-choice { min-height: 44px; padding: 10px; background: #f4f7fa; cursor: pointer; }
+    .quiz-actions { flex-direction: column; }
+    .quiz-actions button { min-height: 44px; }
+    .quiz-timer { padding: 8px 12px; }
 }
